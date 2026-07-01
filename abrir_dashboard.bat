@@ -35,9 +35,9 @@ if errorlevel 1 (
     exit /b 1
 )
 
-python -c "import streamlit, pandas, openpyxl, dotenv, mysql.connector, sqlalchemy, plotly, reportlab" >nul 2>&1
+python -c "import streamlit, pandas, openpyxl, dotenv, mysql.connector, sqlalchemy, pymysql, plotly, reportlab" >nul 2>&1
 if errorlevel 1 (
-    echo Faltan dependencias o no se instalaron los requirements.
+    echo Streamlit no esta instalado o faltan dependencias principales.
     echo Ejecuta instalar_dependencias.bat y vuelve a intentar.
     echo.
     pause

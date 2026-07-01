@@ -12,104 +12,89 @@ Mini sistema ETL en Python para portafolio de Ciencia de Datos. Permite cargar a
 - Validaciones inteligentes segun nombres de columnas.
 - Plantillas de validacion: General, Ventas, Estudiantes, Inventario y Clientes.
 - Separacion de datos validos y datos con errores.
-- Descarga de archivos Excel: datos limpios, datos validos, datos con errores y errores de validacion.
-- Reporte ETL en Excel y PDF.
+- Descarga de archivos Excel y reporte PDF.
 - Analisis visual automatico con Plotly.
 - Comparador de archivos.
 - Carga opcional a MySQL usando variables de entorno.
 - Logs e historial de procesos.
 
-## Estructura del proyecto
+## Archivos BAT principales
+
+El proyecto solo necesita estos BAT:
 
 ```text
-mini_etl_data_tools/
-|-- app.py
-|-- main.py
-|-- extractor.py
-|-- transformer.py
-|-- validator.py
-|-- loader.py
-|-- report_generator.py
-|-- file_comparator.py
-|-- visual_analyzer.py
-|-- process_logger.py
-|-- config.py
-|-- requirements.txt
-|-- .env.example
-|-- .gitignore
-|-- instalar_dependencias.bat
-|-- abrir_dashboard.bat
-|-- data/
-|   |-- entrada/
-|   |   `-- .gitkeep
-|   `-- salida/
-|       `-- .gitkeep
-`-- logs/
-    `-- .gitkeep
+instalar_dependencias.bat
+abrir_dashboard.bat
 ```
 
-## Tecnologias usadas
+No existe un BAT separado de diagnostico. Todo el diagnostico de instalacion esta integrado en `instalar_dependencias.bat`.
 
-- Python 3.10+
-- pandas
-- openpyxl
-- Streamlit
-- Plotly
-- python-dotenv
-- SQLAlchemy
-- mysql-connector-python
-- reportlab
+## Instalacion en una computadora nueva
 
-## Instalacion en Windows
-
-Ejecuta con doble clic:
+Ejecuta primero:
 
 ```bat
 instalar_dependencias.bat
 ```
 
-El instalador:
+El instalador inteligente:
 
-1. Verifica `python --version`.
-2. Verifica `py --version`.
-3. Si Python no existe, intenta instalar Python 3.12 con winget:
+- Verifica que estes en la carpeta correcta.
+- Verifica `app.py`, `requirements.txt` y `.env.example`.
+- Crea carpetas necesarias si faltan: `data`, `data/entrada`, `data/salida` y `logs`.
+- Verifica conexion a internet.
+- Busca Python con `python`, `py` y `py -3`.
+- Requiere Python 3.10 o superior.
+- Si no encuentra Python, intenta instalar Python 3.12 con `winget`.
+- Si `winget` no existe, intenta descargar el instalador oficial desde python.org con PowerShell.
+- Verifica `pip` y usa `ensurepip` si hace falta.
+- Crea o reutiliza `venv`.
+- Actualiza `pip`, `setuptools` y `wheel`.
+- Instala `requirements.txt`.
+- Reintenta instalacion de dependencias si falla una vez.
+- Verifica librerias principales.
+- Verifica que Streamlit funcione.
+- Crea `.env` desde `.env.example` si no existe.
+- Advierte que MySQL es opcional para usar el dashboard.
+- Guarda un log en `logs/instalacion_YYYY-MM-DD_HH-MM-SS.log`.
 
-```bat
-winget install -e --id Python.Python.3.12
-```
-
-4. Crea el entorno virtual `venv`.
-5. Activa `venv`.
-6. Actualiza `pip`.
-7. Instala `requirements.txt`.
-
-Si `winget` no esta disponible, instala Python manualmente desde [python.org](https://www.python.org/) y marca la opcion **Add python.exe to PATH**.
+Si algo falla, el instalador muestra el motivo, una posible causa, una solucion sugerida y no cierra la ventana automaticamente.
 
 ## Abrir el dashboard
 
-Despues de instalar dependencias, ejecuta con doble clic:
+Despues de instalar dependencias, ejecuta:
 
 ```bat
 abrir_dashboard.bat
 ```
 
-Tambien puedes abrirlo manualmente:
+Este archivo:
+
+- Entra automaticamente a la carpeta del proyecto.
+- Verifica que exista `venv`.
+- Activa `venv`.
+- Verifica que Streamlit y dependencias principales esten instaladas.
+- Ejecuta:
 
 ```bash
+python -m streamlit run app.py
+```
+
+Si falta `venv`, muestra: `Ejecuta primero instalar_dependencias.bat`.
+
+Si falta Streamlit o alguna dependencia principal, muestra que debes ejecutar `instalar_dependencias.bat`.
+
+## Uso manual
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+python -m pip install --upgrade pip setuptools wheel
+pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Uso general
-
-1. Abre el dashboard.
-2. Sube un archivo CSV o Excel.
-3. Revisa la vista previa y el resumen de calidad.
-4. Elige una plantilla de validacion.
-5. Ejecuta la limpieza.
-6. Descarga datos limpios, datos validos, datos con errores y reportes.
-7. Opcionalmente carga los datos limpios a MySQL.
-
-La version de consola se mantiene disponible:
+La version de consola tambien esta disponible:
 
 ```bash
 python main.py
@@ -117,9 +102,11 @@ python main.py
 
 ## Configuracion de MySQL
 
+MySQL es opcional para usar el dashboard. Solo es necesario si quieres cargar datos limpios a una base de datos.
+
 El repositorio incluye `.env.example`. Copialo como `.env`:
 
-```bash
+```bat
 copy .env.example .env
 ```
 
@@ -169,6 +156,23 @@ Las reglas solo se aplican cuando existen columnas compatibles.
 
 La seccion **Comparador de archivos** permite subir un archivo anterior y uno nuevo. Puede comparar filas, columnas agregadas, columnas eliminadas, registros nuevos, registros eliminados y registros modificados si seleccionas una columna clave como `id`, `codigo`, `correo` o `nombre`.
 
+## Seguridad
+
+`.gitignore` excluye:
+
+```text
+.env
+venv/
+temp_installers/
+__pycache__/
+*.pyc
+logs/*
+data/entrada/*
+data/salida/*
+```
+
+Los archivos `.gitkeep` permiten conservar carpetas vacias necesarias en GitHub.
+
 ## Capturas pendientes
 
 Para publicar el proyecto en GitHub o portafolio se recomienda agregar capturas de:
@@ -184,22 +188,7 @@ Para publicar el proyecto en GitHub o portafolio se recomienda agregar capturas 
 
 - Explica la arquitectura modular: extraccion, transformacion, validacion, carga y reportes.
 - Menciona que el dashboard reutiliza los mismos modulos que la version de consola.
-- Destaca las validaciones automaticas por nombre de columna y plantillas por dominio.
+- Destaca validaciones automaticas por nombre de columna y plantillas por dominio.
 - Explica que los datos con errores no se eliminan: se separan para revision.
 - Menciona logs e historial como buenas practicas de trazabilidad.
 - Aclara que MySQL usa `.env` para evitar credenciales en el codigo.
-
-## Archivos ignorados por Git
-
-```text
-.env
-venv/
-__pycache__/
-*.pyc
-logs/*
-!logs/.gitkeep
-data/entrada/*
-!data/entrada/.gitkeep
-data/salida/*
-!data/salida/.gitkeep
-```

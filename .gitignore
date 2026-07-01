@@ -1,5 +1,6 @@
 .env
 venv/
+temp_installers/
 __pycache__/
 *.pyc
 logs/*
